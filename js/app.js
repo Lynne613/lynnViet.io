@@ -9,7 +9,7 @@ const main = document.querySelector('main');
 let cleanup = () => {};
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 const known = (items) => items.filter((i) => store.level(i.id) >= 1).length;
-const lessonItems = (L) => [...L.words, ...L.exercises, ...L.listen, ...(L.reading?.q || [])];
+const lessonItems = (L) => [...L.words, ...L.exercises, ...L.listen, ...L.readQ];
 const dueItems = () => [...ITEMS.values()].filter((i) => store.isDue(i.id));
 const weakItems = () => [...ITEMS.values()].filter((i) => { const s = store.stat(i.id); return s && s.w > 0 && s.b < 3; }).sort((a, b) => store.stat(b.id).w - store.stat(a.id).w);
 /** 清單裡顯示一題的越南文正解。 */
@@ -111,18 +111,18 @@ function home() {
     <div class="label">
       <p class="label-top" lang="vi">Vở ôn tập</p>
       <h1 lang="vi">Tiếng Việt</h1>
-      <dl><div><dt lang="vi">Họ tên</dt><dd lang="vi">Lynn</dd></div><div><dt lang="vi">Bài</dt><dd>1 – ${LESSONS.length}</dd></div><div><dt lang="vi">Hôm nay</dt><dd>${store.doneToday()} 題</dd></div><div><dt lang="vi">Liên tục</dt><dd>${streak} 天</dd></div></dl>
+      <dl><div><dt lang="vi">Họ tên</dt><dd lang="vi">Lynn</dd></div><div><dt>DAY</dt><dd>1 – ${LESSONS.length}</dd></div><div><dt lang="vi">Hôm nay</dt><dd>${store.doneToday()} 題</dd></div><div><dt lang="vi">Liên tục</dt><dd>${streak} 天</dd></div></dl>
     </div>
     <div class="now">
-      ${due ? `<h2>今天有 ${due} 題該複習了</h2><p>快忘記的時候練最有效，先從這裡開始。</p><div class="row"><button type="button" class="btn primary go-due">開始複習</button><button type="button" class="btn ghost go-mix">九課隨機 15 題</button></div>`
-      : started ? `<h2>今天的複習做完了</h2><p>接著學新的，或隨機抽考。</p><div class="row"><a class="btn primary" href="#/bai/${cur.n}">繼續第 ${cur.n} 課</a><button type="button" class="btn ghost go-mix">九課隨機 15 題</button></div>`
-      : `<h2>從哪裡開始都可以</h2><p>做過的題目會自動排進複習：答對的隔幾天再出現，答錯的明天就回來。</p><div class="row"><a class="btn primary" href="#/bai/1">從第 1 課開始</a><button type="button" class="btn ghost go-mix">九課隨機 15 題</button></div>`}
+      ${due ? `<h2>今天有 ${due} 題該複習了</h2><p>快忘記的時候練最有效，先從這裡開始。</p><div class="row"><button type="button" class="btn primary go-due">開始複習</button><button type="button" class="btn ghost go-mix">全部隨機 15 題</button></div>`
+      : started ? `<h2>今天的複習做完了</h2><p>接著學新的，或隨機抽考。</p><div class="row"><a class="btn primary" href="#/bai/${cur.n}">繼續 DAY ${cur.n}</a><button type="button" class="btn ghost go-mix">全部隨機 15 題</button></div>`
+      : `<h2>從哪裡開始都可以</h2><p>做過的題目會自動排進複習：答對的隔幾天再出現，答錯的明天就回來。</p><div class="row"><a class="btn primary" href="#/bai/1">從 DAY 1 開始</a><button type="button" class="btn ghost go-mix">全部隨機 15 題</button></div>`}
     </div>
   </section>
   <section><h2 class="sec"><span lang="vi">Mục lục</span> 目錄</h2>
     <ol class="toc">${LESSONS.map((L) => { const all = lessonItems(L); const k = known(all); return `<li><a href="#/bai/${L.n}"><span class="toc-n">${L.n}</span><span class="toc-t"><b lang="vi">${esc(L.vi)}</b><span>${esc(L.zh)}</span></span><span class="toc-p">${bar(k, all.length, '已學')}<span>${pct(k, all.length)}%</span></span></a></li>`; }).join('')}</ol>
   </section>
-  <p class="foot-note">教材整理自上課講義 DAY 1–9。進度只存在這台裝置的瀏覽器，換裝置前可以到<button type="button" class="link open-set">設定</button>匯出。</p>`);
+  <p class="foot-note">教材整理自上課講義 DAY 1–${LESSONS.length}，編號和文件分頁相同。進度只存在這台裝置的瀏覽器，換裝置前可以到<button type="button" class="link open-set">設定</button>匯出。</p>`);
   main.querySelector('.go-due')?.addEventListener('click', startDue);
   main.querySelector('.go-mix').addEventListener('click', startMix);
   main.querySelector('.open-set').addEventListener('click', openSettings);
@@ -131,19 +131,19 @@ const listenable = (i) => i.kind !== 'N' || hasVoice();
 const dueSet = () => shuffle(dueItems()).slice(0, 20).map((item) => ({ item }));
 function startDue() { session(dueSet(), { title: '今天的複習', back: '#/on', again: dueItems().length > 20 ? dueSet : undefined }); }
 function startMix() {
-  const make = () => shuffle([...ITEMS.values()].filter((i) => listenable(i) && !lessonOf(i.lesson).reading?.q.includes(i))).slice(0, 15).map((item) => ({ item }));
-  session(make(), { title: '九課隨機抽考', back: '#/', again: make });
+  const make = () => shuffle([...ITEMS.values()].filter((i) => listenable(i) && !lessonOf(i.lesson).readQ.includes(i))).slice(0, 15).map((item) => ({ item }));
+  session(make(), { title: '全部隨機抽考', back: '#/', again: make });
 }
 
 /* ---------- 課程 ---------- */
 
 const TABS = [['', '總覽'], ['am', '發音'], ['tu', '單字'], ['ngu', '文法'], ['nghe', '聽力'], ['doc', '閱讀'], ['noi', '口說']];
-const hasTab = (L, k) => (k === 'am' ? L.sounds : k === 'doc' ? L.reading : true);
+const hasTab = (L, k) => (k === 'am' ? L.sounds : k === 'doc' ? L.readings.length : true);
 
 function lessonFrame(L, tab, inner) {
-  show(`<header class="l-head"><a class="back" href="#/">目錄</a><p class="l-n"><span lang="vi">Bài ${L.n}</span><span>${esc(L.date)}</span></p><h1 lang="vi">${esc(L.vi)}</h1><p class="l-zh">${esc(L.zh)}</p></header>
-  <nav class="tabs" aria-label="第 ${L.n} 課內容">${TABS.filter(([k]) => hasTab(L, k)).map(([k, t]) => `<a href="#/bai/${L.n}${k ? '/' + k : ''}"${k === tab ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
-  <div class="l-body">${inner}</div>`, `第 ${L.n} 課`);
+  show(`<header class="l-head"><a class="back" href="#/">目錄</a><p class="l-n"><b>DAY ${L.n}</b><span>${esc(L.date)}</span></p><h1 lang="vi">${esc(L.vi)}</h1><p class="l-zh">${esc(L.zh)}</p></header>
+  <nav class="tabs" aria-label="DAY ${L.n}內容">${TABS.filter(([k]) => hasTab(L, k)).map(([k, t]) => `<a href="#/bai/${L.n}${k ? '/' + k : ''}"${k === tab ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+  <div class="l-body">${inner}</div>`, `DAY ${L.n}`);
   const t = main.querySelector('.tabs [aria-current]');
   if (t) t.parentElement.scrollLeft = t.offsetLeft - 40;
 }
@@ -161,13 +161,13 @@ function overview(L) {
     ['tu', '單字', `${L.words.length} 個，可以遮住自己考自己`, [known(L.words), L.words.length]],
     ['ngu', '文法', L.grammar.map((g) => g.t).slice(0, 3).join('、') + (L.grammar.length > 3 ? ` 等 ${L.grammar.length} 個` : ''), [known(L.exercises), L.exercises.length]],
     ['nghe', '聽力', '聽句子選意思，或直接聽寫', [known(L.listen), L.listen.length]],
-    L.reading && ['doc', '閱讀', `${L.reading.vi}（${L.reading.zh}）`, [known(L.reading.q), L.reading.q.length]],
+    L.readings.length && ['doc', '閱讀', L.readings.map((r) => `${r.vi}（${r.zh}）`).join('、'), [known(L.readQ), L.readQ.length]],
     ['noi', '口說', '先聽問題，再開口回答', [spokenN, L.speak.length]],
   ].filter(Boolean);
-  lessonFrame(L, '', `<div class="goal"><p><b>學完這課你會：</b>${esc(L.goal)}</p><button type="button" class="btn primary mix">綜合練習 15 題</button></div>
+  lessonFrame(L, '', `<div class="goal"><p><b>學完這天你會：</b>${esc(L.goal)}</p><button type="button" class="btn primary mix">綜合練習 15 題</button></div>
   <ol class="steps">${steps.map(([k, t, d, p]) => `<li><a href="#/bai/${L.n}/${k}"><b>${t}</b><span class="steps-d">${esc(d)}</span>${p ? `<span class="toc-p">${bar(p[0], p[1], t)}<span>${p[0]}/${p[1]}</span></span>` : '<span class="toc-p"></span>'}</a></li>`).join('')}</ol>`);
   const make = () => mixed(L);
-  main.querySelector('.mix').addEventListener('click', () => session(make(), { title: `第 ${L.n} 課綜合練習`, back: `#/bai/${L.n}`, again: make }));
+  main.querySelector('.mix').addEventListener('click', () => session(make(), { title: `DAY ${L.n}綜合練習`, back: `#/bai/${L.n}`, again: make }));
 }
 
 function sounds(L) {
@@ -219,7 +219,7 @@ function vocab(L) {
   box.addEventListener('click', (e) => { if (box.dataset.hide && !e.target.closest('.say')) e.target.closest('.word-row')?.classList.toggle('open'); });
   const make = () => shuffle(pick(L.words, 12)).map((item) => ({ item }));
   const back = `#/bai/${L.n}/tu`;
-  main.querySelector('.quiz').addEventListener('click', () => session(make(), { title: `第 ${L.n} 課單字`, back, again: make }));
+  main.querySelector('.quiz').addEventListener('click', () => session(make(), { title: `DAY ${L.n}單字`, back, again: make }));
   main.querySelector('.match').addEventListener('click', () => match(L, back));
 }
 
@@ -260,7 +260,7 @@ function grammar(L, id) {
   if (k < 0) k = 0;
   const g = L.grammar[k];
   const link = (x) => `#/bai/${L.n}/ngu/${x.id}`;
-  lessonFrame(L, 'ngu', `<div class="g-wrap"><nav class="g-nav" aria-label="文法點">${L.grammar.map((x, i) => `<a href="${link(x)}"${i === k ? ' aria-current="page"' : ''}><span lang="vi">${esc(x.t)}</span><span class="muted">${known(x.q)}/${x.q.length}</span></a>`).join('')}</nav>
+  lessonFrame(L, 'ngu', `<div class="g-wrap"><nav class="g-nav" aria-label="文法點">${L.grammar.map((x, i) => `${x.part ? `<b class="g-part">${esc(x.part)}</b>` : ''}<a href="${link(x)}"${i === k ? ' aria-current="page"' : ''}><span lang="vi">${esc(x.t)}</span><span class="muted">${known(x.q)}/${x.q.length}</span></a>`).join('')}</nav>
   <article class="g-main"><h2>${tx(g.t)}</h2><p class="g-zh">${esc(g.zh)}</p>
   <p class="pat">${g.pat.split(' ／ ').map((p) => `<span>${esc(p)}</span>`).join('')}</p>
   ${g.note.split('\n').map((p) => `<p>${esc(p)}</p>`).join('')}
@@ -299,15 +299,18 @@ function listening(L) {
   <div class="tools"><button type="button" class="btn primary a">聽句子選意思</button>${hasVoice() ? '<button type="button" class="btn ghost b">聽寫</button>' : ''}</div>
   <details class="panel"><summary>看全部句子（建議練完再打開）</summary><ul class="exs">${L.listen.map((e) => `<li><span class="exs-vi"><span lang="vi">${esc(e.vi)}</span>${sayBtn(e.vi)}</span><span class="muted">${esc(e.zh)}</span></li>`).join('')}</ul></details>`);
   const back = `#/bai/${L.n}/nghe`;
-  const go = (mode, title) => { const make = () => shuffle(L.listen).map((item) => ({ item, mode })); session(make(), { title, back, again: make }); };
+  const go = (mode, title) => { const make = () => shuffle(pick(L.listen, 12)).map((item) => ({ item, mode })); session(make(), { title, back, again: make }); };
   main.querySelector('.a').addEventListener('click', () => go('choose', '聽力'));
   main.querySelector('.b')?.addEventListener('click', () => go('dict', '聽寫'));
 }
 
-function reading(L) {
-  const R = L.reading;
+function reading(L, sub) {
+  const k = L.readings[sub] ? Number(sub) : 0;
+  const R = L.readings[k];
+  const nx = L.readings[k + 1];
+  const pickR = L.readings.length > 1 ? `<nav class="r-nav" aria-label="短文">${L.readings.map((r, i) => `<a href="#/bai/${L.n}/doc/${i}"${i === k ? ' aria-current="page"' : ''}>${esc(r.zh)}</a>`).join('')}</nav>` : '';
   const all = R.p.flat();
-  lessonFrame(L, 'doc', `${voiceNote()}<div class="tools"><button type="button" class="btn ghost small zh-all" aria-pressed="false">顯示全部翻譯</button>${hasVoice() ? '<button type="button" class="btn ghost small play">朗讀全文</button>' : ''}<span class="muted">點句子看翻譯</span></div>
+  lessonFrame(L, 'doc', `${voiceNote()}${pickR}<div class="tools"><button type="button" class="btn ghost small zh-all" aria-pressed="false">顯示全部翻譯</button>${hasVoice() ? '<button type="button" class="btn ghost small play">朗讀全文</button>' : ''}<span class="muted">點句子看翻譯</span></div>
   <article class="read"><h2 lang="vi">${esc(R.vi)}</h2><p class="g-zh">${esc(R.zh)}</p>${R.p.map((p) => `<p>${p.map((s) => `<span class="sent"><button type="button" lang="vi" data-i="${all.indexOf(s)}" aria-expanded="false">${esc(s.vi)}</button> <span class="sent-zh" hidden>${esc(s.zh)}</span></span>`).join(' ')}</p>`).join('')}</article>
   <button type="button" class="btn primary ask">回答 ${R.q.length} 個問題</button><div class="read-q panel" hidden></div>`);
   const sents = [...main.querySelectorAll('.sent')];
@@ -322,7 +325,7 @@ function reading(L) {
     box.hidden = false;
     let i = 0, right = 0;
     const step = () => {
-      if (i >= R.q.length) { box.innerHTML = `<div class="fb fb-ok"><p class="fb-head" lang="vi">Xong rồi!</p><p>${R.q.length} 題答對 ${right} 題。</p><div class="fb-act"><a class="btn primary" href="#/bai/${L.n}/noi">去練口說</a></div></div>`; return; }
+      if (i >= R.q.length) { box.innerHTML = `<div class="fb fb-ok"><p class="fb-head" lang="vi">Xong rồi!</p><p>${R.q.length} 題答對 ${right} 題。</p><div class="fb-act">${nx ? `<a class="btn primary" href="#/bai/${L.n}/doc/${k + 1}">下一篇：${esc(nx.zh)}</a>` : `<a class="btn primary" href="#/bai/${L.n}/noi">去練口說</a>`}</div></div>`; return; }
       mountExercise(box, R.q[i], { onAnswer(r) { store.record(R.q[i].id, r); if (r !== 'no') right++; nav(); }, onNext() { i++; step(); } });
       box.scrollIntoView({ block: 'nearest' });
     };
@@ -380,14 +383,14 @@ function review() {
   <section class="panel due"><div><h2>${due ? `今天 ${due} 題` : '今天沒有到期的題目'}</h2><p class="muted">${due > 20 ? '一次練 20 題，可以分幾次做完。' : due ? '大約幾分鐘就能做完。' : st.length ? '想多練的話，可以抽考或練常錯題。' : '先去做幾題，做過的就會排進來。'}</p></div><div class="row"><button type="button" class="btn ${due ? 'primary' : 'ghost'} go-due" ${due ? '' : 'hidden'}>開始複習</button><button type="button" class="btn ghost go-mix">隨機 15 題</button></div></section>
   ${st.length ? `<h2 class="sec">接下來七天</h2><ul class="week">${soon.map((n, k) => `<li><span class="wk-n">${n}</span><span class="wk-b" style="height:${Math.round((n / max) * 64) + 2}px"></span><span class="muted">${k === 0 ? '明天' : '週' + wd[new Date(Date.now() + (k + 1) * 864e5).getDay()]}</span></li>`).join('')}</ul>` : ''}
   <h2 class="sec">常錯的題目${weak.length ? `（${weak.length}）` : ''}</h2>
-  ${weak.length ? `<div class="tools"><button type="button" class="btn primary go-weak">練這些題目</button></div><ul class="plain">${weak.slice(0, 40).map((w) => `<li>${itemVi(w)}<span class="muted">${esc(w.zh || '')}</span><a class="muted" href="#/bai/${w.lesson}">第 ${w.lesson} 課</a></li>`).join('')}</ul>` : '<p class="muted">目前沒有。答錯過、還沒練熟的題目會列在這裡。</p>'}`, '複習');
+  ${weak.length ? `<div class="tools"><button type="button" class="btn primary go-weak">練這些題目</button></div><ul class="plain">${weak.slice(0, 40).map((w) => `<li>${itemVi(w)}<span class="muted">${esc(w.zh || '')}</span><a class="muted" href="#/bai/${w.lesson}">DAY ${w.lesson}</a></li>`).join('')}</ul>` : '<p class="muted">目前沒有。答錯過、還沒練熟的題目會列在這裡。</p>'}`, '複習');
   main.querySelector('.go-due').addEventListener('click', startDue);
   main.querySelector('.go-mix').addEventListener('click', startMix);
   main.querySelector('.go-weak')?.addEventListener('click', () => session(shuffle(weakItems().slice(0, 20)).map((item) => ({ item })), { title: '常錯的題目', back: '#/on' }));
 }
 
 function words() {
-  show(`<header class="p-head"><h1>單字本</h1></header><div class="tools"><label class="sr" for="q">搜尋單字</label><input id="q" type="search" placeholder="搜尋越南文或中文，不打聲調也可以"><label class="sr" for="ls">課次</label><select id="ls"><option value="">全部課次</option>${LESSONS.map((L) => `<option value="${L.n}">第 ${L.n} 課　${esc(L.vi)}</option>`).join('')}</select><span class="muted cnt" aria-live="polite"></span></div><ul class="words"></ul>`, '單字本');
+  show(`<header class="p-head"><h1>單字本</h1></header><div class="tools"><label class="sr" for="q">搜尋單字</label><input id="q" type="search" placeholder="搜尋越南文或中文，不打聲調也可以"><label class="sr" for="ls">課次</label><select id="ls"><option value="">全部課次</option>${LESSONS.map((L) => `<option value="${L.n}">DAY ${L.n}　${esc(L.vi)}</option>`).join('')}</select><span class="muted cnt" aria-live="polite"></span></div><ul class="words"></ul>`, '單字本');
   const all = LESSONS.flatMap((L) => L.words);
   const q = main.querySelector('#q'), ls = main.querySelector('#ls');
   const draw = () => {

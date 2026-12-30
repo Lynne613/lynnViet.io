@@ -3,11 +3,27 @@ const KEY = 'lynnviet.v1';
 const GAP = [1, 1, 3, 7, 14, 30, 60]; // 答對後隔幾天再出現，依熟練度 0–6
 const DAY = 86400000;
 
-const fresh = () => ({ items: {}, spoken: {}, days: {}, set: { voice: '', rate: 0.9, theme: 'auto' } });
+const VERSION = 2;
+/** 第 1 版的第 9 課（常用副詞）在講義裡屬於 DAY 8 分頁，進度跟著搬過去；DAY 9 換成新內容。 */
+function upgrade(d) {
+  if (d.v >= VERSION) return d;
+  const move = (o, better) => {
+    const r = {};
+    for (const [k, x] of Object.entries(o || {})) {
+      const id = k.replace(/^9(?=[A-Z])/, '8');
+      if (!(id in r) || better(x, r[id])) r[id] = x;
+    }
+    return r;
+  };
+  return { ...d, v: VERSION, items: move(d.items, (a, b) => a?.b > b?.b), spoken: move(d.spoken, (a, b) => a > b) };
+}
+
+const fresh = () => ({ v: VERSION, items: {}, spoken: {}, days: {}, set: { voice: '', rate: 0.9, theme: 'auto' } });
 let S = fresh();
 try {
-  const raw = JSON.parse(localStorage.getItem(KEY));
-  if (raw && raw.items) S = { ...fresh(), ...raw, set: { ...fresh().set, ...raw.set } };
+  const saved = JSON.parse(localStorage.getItem(KEY));
+  const raw = saved && saved.items && upgrade(saved);
+  if (raw) S = { ...fresh(), ...raw, set: { ...fresh().set, ...raw.set } };
 } catch { /* 資料壞掉或瀏覽器禁止儲存時，從空白開始 */ }
 
 export let canSave = true;
@@ -55,8 +71,9 @@ export const allStats = () => Object.entries(S.items);
 
 export const exportData = () => JSON.stringify(S, null, 1);
 export function importData(text) {
-  const d = JSON.parse(text);
-  if (!d || typeof d.items !== 'object' || d.items === null) throw new Error('格式不符');
+  const file = JSON.parse(text);
+  if (!file || typeof file.items !== 'object' || file.items === null) throw new Error('格式不符');
+  const d = upgrade(file);
   const items = {};
   for (const [k, v] of Object.entries(d.items)) {
     if (/^\d+[A-Z][a-z0-9]+$/.test(k) && v && [v.b, v.d, v.r, v.w].every(Number.isFinite)) items[k] = { b: Math.max(0, Math.min(6, v.b)), d: v.d, r: v.r, w: v.w };

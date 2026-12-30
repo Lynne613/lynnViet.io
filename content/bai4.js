@@ -1,5 +1,5 @@
 export default {
-  n: 4, date: '2026/12/10', vi: 'Điều kiện và kế hoạch', zh: '條件與計畫：Nếu… thì…',
+  n: 4, date: '2026/12/09', vi: 'Điều kiện và kế hoạch', zh: '條件與計畫：Nếu… thì…',
   goal: '用 nếu…thì… 談計畫，用 nếu không 提醒後果。',
   vocab: [
     { t: '計畫與活動', w: `

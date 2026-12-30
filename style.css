@@ -101,7 +101,7 @@ main { max-width: 1000px; margin: 0 auto; padding: 40px 20px 96px; }
 /* 課程頁 */
 .back { font-size: 15px; }
 .l-n { display: flex; gap: 12px; color: var(--muted); font-size: 15px; margin-top: 14px; }
-.l-n [lang] { font-weight: 600; color: var(--pen); }
+.l-n b { font-weight: 600; color: var(--pen); }
 .l-head h1, .p-head h1 { font-size: 32px; }
 .l-zh { font-size: 17px; color: var(--muted); }
 .p-head { margin-bottom: 24px; }
@@ -156,6 +156,11 @@ main { max-width: 1000px; margin: 0 auto; padding: 40px 20px 96px; }
 .g-nav a:hover { background: var(--card); }
 .g-nav a[aria-current] { background: var(--pen-soft); color: var(--pen); font-weight: 600; }
 .g-main { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px 32px; }
+.g-part { padding: 14px 12px 4px; font-size: 14px; color: var(--muted); }
+.g-part:first-child { padding-top: 0; }
+.r-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.r-nav a { padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); text-decoration: none; }
+.r-nav a[aria-current] { background: var(--pen-soft); color: var(--pen); font-weight: 600; }
 .g-main h2 { font-size: 26px; }
 .g-main > p + p { margin-top: 10px; }
 .g-zh { color: var(--muted); }
@@ -272,6 +277,7 @@ dialog select { width: 100%; min-width: 0; }
   .cover { grid-template-columns: 1fr; gap: 28px; }
   .g-wrap { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .g-nav { position: relative; top: 0; display: flex; overflow-x: auto; gap: 8px; scrollbar-width: none; padding: 3px; }
+  .g-part { flex: none; align-self: center; padding: 0 4px; }
   .g-nav a { flex: none; background: var(--card); border: 1px solid var(--line); }
   .tones { grid-template-columns: 1fr 1fr; }
   .word-row { grid-template-columns: 1fr 1fr; }

@@ -5,7 +5,7 @@ const bad = [];
 const CJK = /[\u4e00-\u9fff]/;
 const VI = /^[^\u4e00-\u9fff]*$/;
 for (const it of ITEMS.values()) {
-  const where = `第${it.lesson}課 ${it.kind} ${it.text || it.zh || it.q || it.vi}`;
+  const where = `DAY ${it.lesson} ${it.kind} ${it.text || it.zh || it.q || it.vi}`;
   const fail = (m) => bad.push(`${where} → ${m}`);
   for (const [k, v] of Object.entries(it)) if (typeof v === 'string' && v !== v.normalize('NFC')) fail(`${k} 不是 NFC`);
   if (it.kind === 'V' && (!it.zh || !CJK.test(it.zh) || !VI.test(it.vi))) fail('單字欄位錯');
@@ -26,10 +26,10 @@ for (const it of ITEMS.values()) {
   if (it.kind === 'C') { if (it.wrong.length < 2) fail('錯誤選項不足'); if (it.wrong.includes(it.answer)) fail('選項重複'); }
 }
 for (const L of LESSONS) {
-  for (const g of L.grammar) if (g.ex.some((e) => !e.zh)) bad.push(`第${L.n}課 ${g.id} 例句缺中文`);
-  for (const p of L.reading?.p.flat() || []) if (!p.zh) bad.push(`第${L.n}課 短文缺中文：${p.vi}`);
-  for (const s of L.speak) if (!s.zh || !s.hint) bad.push(`第${L.n}課 口說缺欄位：${s.vi}`);
-  console.log(`Bài ${L.n}: 單字 ${L.words.length}・文法 ${L.grammar.length}・題目 ${L.exercises.length}・聽力 ${L.listen.length}・閱讀 ${L.reading?.q.length || 0}・口說 ${L.speak.length}`);
+  for (const g of L.grammar) if (g.ex.some((e) => !e.zh)) bad.push(`DAY ${L.n} ${g.id} 例句缺中文`);
+  for (const p of L.readings.flatMap((r) => r.p.flat())) if (!p.zh) bad.push(`DAY ${L.n} 短文缺中文：${p.vi}`);
+  for (const s of L.speak) if (!s.zh || !s.hint) bad.push(`DAY ${L.n} 口說缺欄位：${s.vi}`);
+  console.log(`DAY ${L.n}: 單字 ${L.words.length}・文法 ${L.grammar.length}・題目 ${L.exercises.length}・聽力 ${L.listen.length}・閱讀 ${L.readQ.length}・口說 ${L.speak.length}`);
 }
 console.log(`共 ${ITEMS.size} 個複習項目`);
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }

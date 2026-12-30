@@ -24,7 +24,7 @@ function hash(s) {
 // id 由題目文字算出：改了題目文字，該題的複習進度會重新開始。
 function add(kind, lesson, key, data) {
   const item = { id: `${lesson}${kind}${hash(key)}`, kind, lesson, ...data };
-  if (ITEMS.has(item.id)) throw new Error(`題目重複：第 ${lesson} 課 ${kind} ${key}`);
+  if (ITEMS.has(item.id)) throw new Error(`題目重複：DAY ${lesson} ${kind} ${key}`);
   ITEMS.set(item.id, item);
   return item;
 }
@@ -63,7 +63,22 @@ function tokensAnswer(tokens) {
 
 const pairs = (s) => rows(s).map(cols).map(([vi, zh, hint]) => ({ vi, zh, hint }));
 
-function build(raw) {
+/** 一個分頁裡有好幾個單元時寫在 parts，這裡合併成同一課。 */
+function merge(raw) {
+  if (!raw.parts) return { ...raw, readings: raw.reading ? [raw.reading] : [] };
+  const P = raw.parts;
+  return {
+    ...raw,
+    vocab: P.flatMap((p) => p.vocab),
+    grammar: P.flatMap((p) => p.grammar.map((g, i) => (i ? g : { ...g, part: p.zh }))),
+    listen: P.map((p) => p.listen).join('\n'),
+    readings: P.flatMap((p) => p.reading || []),
+    speak: P.map((p) => p.speak).join('\n'),
+  };
+}
+
+function build(src) {
+  const raw = merge(src);
   const n = raw.n;
   const L = { ...raw };
   L.vocab = raw.vocab.map((g) => ({
@@ -73,9 +88,8 @@ function build(raw) {
   L.words = L.vocab.flatMap((g) => g.items);
   L.grammar = raw.grammar.map((g) => ({ ...g, ex: pairs(g.ex), q: rows(g.q).map((l) => exercise(l, n, '')) }));
   L.listen = pairs(raw.listen).map((p) => add('N', n, p.vi, p));
-  if (raw.reading) {
-    L.reading = { ...raw.reading, p: raw.reading.p.map(pairs), q: rows(raw.reading.q).map((l) => exercise(l, n, 'R:')) };
-  }
+  L.readings = raw.readings.map((r) => ({ ...r, p: r.p.map(pairs), q: rows(r.q).map((l) => exercise(l, n, 'R:')) }));
+  L.readQ = L.readings.flatMap((r) => r.q);
   L.speak = pairs(raw.speak).map((p) => ({ ...p, id: `${n}S${hash(p.vi)}` }));
   L.exercises = L.grammar.flatMap((g) => g.q);
   return L;
