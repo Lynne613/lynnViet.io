@@ -50,6 +50,28 @@ nồi | 鍋子
 bức tranh | 畫
 lá cây | 樹葉
 máy giặt | 洗衣機` },
+    { t: '上課筆記', w: `
+ngày cuối cùng | 最後一天 | ngày cuối cùng của năm | 一年的最後一天
+đáng thương | 可憐
+nhớ nhanh hơn | 記得更快
+dễ nhớ hơn | 更容易記
+thực tế | 實際上、現實
+trung bình | 平均
+rửa tai lắng nghe | 洗耳恭聽 | Em xin rửa tai lắng nghe. | 我洗耳恭聽。
+ngạc nhiên | 驚訝 | rất ngạc nhiên | 很驚訝
+giải quyết | 處理、解決 | giải quyết chút việc | 辦點事情
+tấm hình | 照片 | hai tấm hình này | 這兩張照片
+chuyến đi | 旅程 | chuyến đi lần này | 這次的旅行
+bớt / giảm | 減少 | bớt ăn đồ ngọt | 少吃甜食
+tinh thần | 精神 | có tinh thần hơn | 更有精神
+gió mạnh / gió to | 風大 | gió mạnh lắm | 風很大
+thuê người | 花錢請人 | thuê người đến dọn nhà | 請人來打掃家裡
+máy sấy quần áo | 烘衣機
+chia đều | 平均分配 | chia đều công việc | 平均分配工作
+phụ trách | 負責 | mỗi người phụ trách một việc | 每個人負責一件事
+đổ mồ hôi | 流汗 | ít đổ mồ hôi hơn | 比較少流汗
+áo len | 毛衣
+biết hết / biết cả | 全部都會` },
   ],
   grammar: [
     { id: 'quet', t: 'quét / lau / chà', zh: '掃／擦、拖／刷', pat: 'quét + sân ／ lau + bàn, sàn nhà ／ chà + nồi',
@@ -77,7 +99,7 @@ C: 「把洗好的棉被拿到太陽下弄乾」用哪個動詞？ | phơi | tre
 F: Khăn vẫn còn ướt, em mang ra ban công {phơi} đi. | 毛巾還是濕的，你拿到陽台晾吧。 | cất, gấp, tưới
 F: Chị vừa mua một bức tranh và muốn {treo} nó trong phòng khách. | 我剛買了一幅畫，想掛在客廳。 | phơi, vắt, ngâm
 T: 你可以幫我把這條毛巾掛起來嗎？ | Bạn có thể giúp mình treo cái khăn này lên không? | Bạn có thể giúp mình treo cái khăn này lên được không? ;; Bạn có thể treo cái khăn này lên giúp mình không? ;; Bạn có thể treo cái khăn này lên giúp mình được không? ;; Em có thể giúp chị treo cái khăn này lên không?
-T: 今天風很大，不要把衣服晾在外面。 | Hôm nay gió rất to, đừng phơi quần áo ở ngoài. | Hôm nay gió to, đừng phơi quần áo ở ngoài. ;; Hôm nay gió lớn, đừng phơi quần áo ở ngoài. ;; Hôm nay gió rất lớn, đừng phơi quần áo ở ngoài. ;; Hôm nay gió rất to, đừng phơi quần áo ở bên ngoài. ;; Hôm nay gió rất lớn, đừng phơi quần áo ở bên ngoài.
+T: 今天風很大，不要把衣服晾在外面。 | Hôm nay gió rất to, đừng phơi quần áo ở ngoài. | Hôm nay gió to lắm, đừng phơi quần áo ở ngoài. ;; Hôm nay gió mạnh lắm, đừng phơi quần áo ở ngoài. ;; Hôm nay gió rất mạnh, đừng phơi quần áo ở ngoài. ;; Hôm nay gió to, đừng phơi quần áo ở ngoài. ;; Hôm nay gió lớn, đừng phơi quần áo ở ngoài. ;; Hôm nay gió rất lớn, đừng phơi quần áo ở ngoài. ;; Hôm nay gió rất to, đừng phơi quần áo ở bên ngoài. ;; Hôm nay gió rất lớn, đừng phơi quần áo ở bên ngoài.
 T: 如果明天有太陽，我就把棉被拿出去曬。 | Nếu ngày mai có nắng thì em sẽ mang chăn ra ngoài phơi. | Nếu ngày mai có nắng, em sẽ mang chăn ra ngoài phơi. ;; Nếu ngày mai trời nắng thì em sẽ mang chăn ra ngoài phơi. ;; Nếu ngày mai trời nắng, em sẽ mang chăn ra ngoài phơi.` },
     { id: 'cat', t: 'để / cất', zh: '放／收好', pat: 'để + N + trên / ở + 地點 ／ cất + N + vào + 地點',
       note: 'để 只是放在某個地方；cất 是收好，或放回該放的位置，常接 vào（進）。',
@@ -156,9 +178,23 @@ F: Chị {hầu như} không sử dụng tiền mặt khi đi mua đồ. | 我�
 F: Chị định mua một cái mới nhưng cái cũ {vẫn còn} dùng được. | 我打算買一個新的，但是舊的還能用。 | vẫn chưa, ngày càng, ít nhất
 F: Em cứ bình tĩnh, chúng ta vẫn còn {khoảng} hai tiếng. | 你慢慢來，我們還有大約兩個小時。 | mãi, lại, ngay
 F: Em đừng {ngại}, nếu không hiểu thì cứ hỏi {lại} nhé! | 別不好意思，不懂的話就再問一次喔！ | mãi, tiếc
-T: 我妹妹每天至少喝兩瓶水。 | Em gái em uống ít nhất hai chai nước mỗi ngày. | Em gái em mỗi ngày uống ít nhất hai chai nước. ;; Mỗi ngày em gái em uống ít nhất hai chai nước.
-T: 我已經在這裡住了兩年，但是還不認識隔壁的人。 | Em đã sống ở đây hai năm rồi nhưng vẫn chưa quen người bên cạnh. | Em đã sống ở đây hai năm rồi nhưng vẫn chưa quen hàng xóm. ;; Em đã sống ở đây được hai năm nhưng vẫn chưa quen hàng xóm. ;; Em đã sống ở đây được hai năm rồi nhưng vẫn chưa quen hàng xóm. ;; Em đã sống ở đây hai năm nhưng vẫn chưa quen hàng xóm. ;; Em đã sống ở đây hai năm rồi nhưng vẫn không quen hàng xóm.
-T: 我對這次旅行的安排很滿意。 | Em rất hài lòng với kế hoạch của chuyến du lịch này. | Em rất hài lòng với sự sắp xếp của chuyến du lịch này. ;; Em rất hài lòng với kế hoạch chuyến du lịch này. ;; Em rất hài lòng với lịch trình của chuyến du lịch này. ;; Em rất hài lòng với kế hoạch du lịch lần này.` },
+T: 我妹妹每天至少喝兩瓶水。 | Mỗi ngày em gái em uống ít nhất hai chai nước. | Em gái em mỗi ngày uống ít nhất hai chai nước. ;; Em gái em uống ít nhất hai chai nước mỗi ngày.
+T: 我已經在這裡住了兩年，但是還不認識隔壁的人。 | Em đã sống ở đây hai năm rồi nhưng mà vẫn chưa quen người ở nhà bên cạnh. | Em đã sống ở đây hai năm rồi nhưng vẫn chưa quen người ở nhà bên cạnh. ;; Em đã sống ở đây hai năm rồi nhưng vẫn chưa quen người bên cạnh. ;; Em đã sống ở đây hai năm rồi nhưng vẫn chưa quen hàng xóm. ;; Em đã sống ở đây được hai năm nhưng vẫn chưa quen hàng xóm. ;; Em đã sống ở đây được hai năm rồi nhưng vẫn chưa quen hàng xóm. ;; Em đã sống ở đây hai năm nhưng vẫn chưa quen hàng xóm. ;; Em đã sống ở đây hai năm rồi nhưng vẫn không quen hàng xóm.
+T: 我對這次旅行的安排很滿意。 | Em rất hài lòng với cách sắp xếp chuyến đi lần này. | Em rất hài lòng với cách sắp xếp chuyến du lịch lần này. ;; Em rất hài lòng với kế hoạch của chuyến du lịch này. ;; Em rất hài lòng với sự sắp xếp của chuyến du lịch này. ;; Em rất hài lòng với kế hoạch chuyến du lịch này. ;; Em rất hài lòng với lịch trình của chuyến du lịch này. ;; Em rất hài lòng với kế hoạch du lịch lần này.` },
+    { id: 'onnha2', t: 'trông có vẻ / không ngờ / tranh thủ … khi', zh: '看起來／沒想到／趁……的時候', pat: 'S + trông có vẻ + Adj ／ không ngờ + 句子 ／ tranh thủ + V + khi + … chưa …',
+      note: '這一組是你在複習題寫過的句子。trông có vẻ 是「看起來好像」；「居然」可以說 không ngờ（沒想到）；「趁還沒……」是 tranh thủ … khi … chưa …。',
+      ex: `
+Câu hỏi này trông có vẻ rất đơn giản nhưng em đã nghĩ rất lâu. | 這個問題看起來很簡單，但是我想了很久。
+Em rất ngạc nhiên vì không ngờ anh ấy biết tên em. | 我很驚訝，因為他居然知道我的名字。
+Em muốn tranh thủ đi giải quyết chút việc khi ngân hàng chưa đóng cửa. | 我想趁銀行還沒關門的時候去辦點事情。`,
+      q: `
+F: Câu hỏi này {trông có vẻ} rất đơn giản nhưng em đã nghĩ rất lâu. | 這個問題看起來很簡單，但是我想了很久。 | không ngờ, tranh thủ, dần dần
+F: Em muốn {tranh thủ} đi giải quyết chút việc {khi} ngân hàng chưa đóng cửa. | 我想趁銀行還沒關門的時候去辦點事情。 | không ngờ, nên
+O: em / rất ngạc nhiên / vì / không ngờ / anh ấy / biết / tên em | 我很驚訝，因為他居然知道我的名字。
+T: 你可以幫我看看這兩張照片有什麼不同嗎？ | Chị có thể xem giúp em hai tấm hình này khác nhau ở điểm nào được không? | Chị có thể xem giúp em hai tấm hình này khác nhau ở điểm nào không? ;; Chị có thể xem giúp em hai tấm ảnh này khác nhau ở điểm nào được không? ;; Chị có thể xem giúp em hai bức ảnh này khác nhau ở điểm nào được không? ;; Chị có thể xem giúp em hai tấm hình này có gì khác nhau không? ;; Chị có thể xem giúp em hai tấm ảnh này có gì khác nhau không?
+T: 我以前不太喜歡運動，但是現在漸漸習慣了。 | Trước đây em không thích vận động lắm, nhưng bây giờ em dần dần quen với việc đó rồi. | Trước đây em không thích vận động lắm nhưng bây giờ em dần dần quen rồi. ;; Trước đây em không thích vận động lắm nhưng bây giờ dần dần quen rồi. ;; Trước đây em không thích tập thể dục lắm nhưng bây giờ em dần dần quen rồi. ;; Trước đây em không thích tập thể dục lắm nhưng bây giờ dần dần quen rồi.
+T: 這張桌子很牢固，放很多東西也沒問題。 | Cái bàn này rất chắc chắn, để nhiều đồ lên cũng không sao. | Cái bàn này rất chắc chắn, để nhiều đồ cũng không sao. ;; Cái bàn này rất chắc chắn, để nhiều đồ lên cũng không có vấn đề gì. ;; Cái bàn này rất chắc chắn, để rất nhiều đồ lên cũng không sao.
+T: 我已經把地址傳給她了，但是她還沒到。 | Em đã gửi địa chỉ cho cô ấy nhưng cô ấy chưa đến. | Em đã gửi địa chỉ cho cô ấy rồi nhưng cô ấy chưa đến. ;; Em đã gửi địa chỉ cho cô ấy rồi nhưng cô ấy vẫn chưa đến. ;; Em đã gửi địa chỉ cho cô ấy nhưng cô ấy vẫn chưa đến.` },
   ],
   listen: `
 Em lấy cái khăn ở bên cạnh bồn rửa để lau gương nhé! | 你拿水槽旁邊的那條布來擦鏡子吧！
@@ -175,7 +211,15 @@ Chị hút bụi mãi mà vẫn còn bụi ở dưới ghế. | 我吸了很久�
 Cái chổi này quá ngắn nên quét sân hơi bất tiện. | 這支掃把太短，掃院子有點不方便。
 Mỗi tối chị đều kiểm tra xem đã đổ rác chưa. | 我每天晚上都會檢查垃圾倒了沒。
 Chị muốn sửa cái bàn cũ vì nó vẫn còn khá chắc chắn. | 我想修那張舊桌子，因為它還很牢固。
-Nếu quần áo đã khô thì em lấy vào rồi gấp giúp chị nhé! | 衣服如果乾了，你就收進來幫我摺好喔！`,
+Nếu quần áo đã khô thì em lấy vào rồi gấp giúp chị nhé! | 衣服如果乾了，你就收進來幫我摺好喔！
+Chị hầu như không sử dụng tiền mặt khi đi mua đồ. | 我買東西的時候幾乎不用現金。
+Em muốn dành ít nhất một ngày để đi chơi với gia đình. | 我想至少留一天跟家人出去玩。
+Chị đã thử gọi cho ba người nhưng không có ai nghe máy. | 我試著打給三個人，但是沒有人接。
+Em đừng ngại, nếu không hiểu thì cứ hỏi lại nhé! | 你別不好意思，不懂的話就再問一次喔！
+Chỗ này khá tiện lợi vì có thể đi bộ đến nhiều nơi. | 這裡很方便，因為走路就能到很多地方。
+Chị định mua một cái mới nhưng cái cũ vẫn còn dùng được. | 我本來打算買一個新的，但是舊的還能用。
+Em cứ bình tĩnh, chúng ta vẫn còn khoảng hai tiếng. | 你先冷靜一下，我們還有大約兩個小時。
+Chị muốn sắp xếp lại thời gian để có thể học thêm tiếng Trung. | 我想重新安排時間，才能多學一點中文。`,
   reading: {
     vi: 'Một tuần sống cùng bạn', zh: '和朋友一起住的一週',
     p: [`
