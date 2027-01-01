@@ -18,7 +18,7 @@ function upgrade(d) {
   return { ...d, v: VERSION, items: move(d.items, (a, b) => a?.b > b?.b), spoken: move(d.spoken, (a, b) => a > b) };
 }
 
-const fresh = () => ({ v: VERSION, items: {}, spoken: {}, days: {}, set: { voice: '', rate: 0.9, theme: 'auto' } });
+const fresh = () => ({ v: VERSION, items: {}, spoken: {}, days: {}, set: { speaker: '', rate: 0.9, theme: 'auto' } });
 let S = fresh();
 try {
   const saved = JSON.parse(localStorage.getItem(KEY));

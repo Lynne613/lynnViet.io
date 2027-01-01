@@ -1,6 +1,7 @@
 import { LESSONS, ITEMS, lessonOf } from './content.js';
 import * as store from './store.js';
-import { speak, hush, hasVoice, viVoices, onVoices, canRecord, recorder } from './speech.js';
+import { speak, hush, hasVoice, isHoaiMy, speakers, onVoices, canRecord, recorder } from './speech.js';
+import { SAMPLE } from './texts.js';
 import { mountExercise, esc, tx, sayBtn, shuffle } from './exercise.js';
 import { bare } from './grade.js';
 import { TONES, VOWELS, CONSONANTS } from '../content/sounds.js';
@@ -176,7 +177,7 @@ function sounds(L) {
   <div class="tones">${TONES.map((t) => `<button type="button" class="tone" data-say="${t.word}"><span class="tone-w" lang="vi">${t.word}</span><svg viewBox="0 0 100 64" aria-hidden="true"><path d="${t.path}"/></svg><b lang="vi">${t.name}</b><span>${t.zh}</span><span class="muted">${t.mean}</span><span class="tone-tip">${t.tip}</span></button>`).join('')}</div>
   <div class="panel tone-quiz"><h3>聽聲調小測驗</h3><div class="tq"></div></div>
   <h2 class="sec">母音</h2><div class="letters">${VOWELS.map(letter).join('')}</div>
-  <h2 class="sec">容易混淆的子音</h2><p class="lead">你主攻南部口音，所以南北不同的都有標。裝置內建的越南語語音多半是北部口音，d、gi、s、tr、r、v 和 hỏi／ngã 請以老師的發音為準。</p><div class="letters">${CONSONANTS.map(letter).join('')}</div>`);
+  <h2 class="sec">容易混淆的子音</h2><p class="lead">你主攻南部口音，所以南北不同的都有標。${isHoaiMy() ? '現在唸的是 HoaiMy，南部口音。' : '目前用的是裝置內建語音，多半是北部口音，d、gi、s、tr、r、v 和 hỏi／ngã 請以老師的發音為準。'}</p><div class="letters">${CONSONANTS.map(letter).join('')}</div>`);
   const box = main.querySelector('.tq');
   let score = 0, n = 0;
   const ask = () => {
@@ -186,9 +187,11 @@ function sounds(L) {
     box.querySelector('.say').dataset.say = t.word;
     box.querySelector('.say').setAttribute('aria-label', '再聽一次');
     box.querySelectorAll('.choice').forEach((b) => b.addEventListener('click', () => {
-      n++; const ok = b.dataset.w === t.word; if (ok) score++;
+      n++;
+      const same = isHoaiMy() && ['mả', 'mã'].includes(t.word) ? ['mả', 'mã'] : [t.word]; // 南部口音的 hỏi、ngã 同音
+      const ok = same.includes(b.dataset.w); if (ok) score++;
       b.classList.add(ok ? 'is-ok' : 'is-no');
-      box.querySelector(`[data-w="${t.word}"]`).classList.add('is-ok');
+      same.forEach((w) => box.querySelector(`[data-w="${w}"]`).classList.add('is-ok'));
       box.querySelectorAll('.choice').forEach((c) => { c.disabled = true; });
       box.querySelector('.tq-fb').innerHTML = `<p>${ok ? '對，' : ''}是 <b lang="vi">${t.word}</b>（${t.name}）。${t.tip}</p><button type="button" class="btn primary small">下一題</button>`;
       box.querySelector('.tq-fb .btn').addEventListener('click', () => { ask(); speak(box.querySelector('.say').dataset.say); });
@@ -317,7 +320,7 @@ function reading(L, sub) {
   const set = (s, on) => { s.querySelector('.sent-zh').hidden = !on; s.querySelector('button').setAttribute('aria-expanded', on); };
   sents.forEach((s, i) => s.querySelector('button').addEventListener('click', () => { const on = s.querySelector('.sent-zh').hidden; set(s, on); if (on) speak(all[i].vi); }));
   main.querySelector('.zh-all').addEventListener('click', (e) => { const on = e.target.getAttribute('aria-pressed') !== 'true'; e.target.setAttribute('aria-pressed', on); e.target.textContent = on ? '收起翻譯' : '顯示全部翻譯'; sents.forEach((s) => set(s, on)); });
-  main.querySelector('.play')?.addEventListener('click', () => speak(all.map((s) => s.vi).join(' ')));
+  main.querySelector('.play')?.addEventListener('click', () => speak(all.map((s) => s.vi)));
   // 題目放在短文下面，作答時可以回頭看文章
   main.querySelector('.ask').addEventListener('click', (e) => {
     e.target.hidden = true;
@@ -413,7 +416,8 @@ function applyTheme() {
 }
 function openSettings() {
   const s = store.settings();
-  dlg.querySelector('#voice').innerHTML = viVoices().map((v) => `<option value="${esc(v.voiceURI)}"${v.voiceURI === s.voice ? ' selected' : ''}>${esc(v.name)}</option>`).join('') || '<option value="">沒有越南語語音</option>';
+  dlg.querySelector('#voice').innerHTML = speakers().map((v) => `<option value="${esc(v.id)}"${v.id === s.speaker ? ' selected' : ''}>${esc(v.name)}</option>`).join('') || '<option value="">沒有越南語語音</option>';
+  dlg.querySelector('.v-note').hidden = !hasVoice() || speakers()[0].name.startsWith('HoaiMy');
   dlg.querySelector('#voice').disabled = !hasVoice();
   dlg.querySelector('#rate').value = s.rate;
   dlg.querySelector('#theme').value = s.theme;
@@ -421,8 +425,8 @@ function openSettings() {
   dlg.showModal();
 }
 document.querySelector('.gear').addEventListener('click', openSettings);
-dlg.querySelector('#voice').addEventListener('change', (e) => { store.setSetting('voice', e.target.value); speak('Xin chào Lynn'); });
-dlg.querySelector('#rate').addEventListener('change', (e) => { store.setSetting('rate', Number(e.target.value)); speak('Xin chào Lynn'); });
+dlg.querySelector('#voice').addEventListener('change', (e) => { store.setSetting('speaker', e.target.value); speak(SAMPLE); });
+dlg.querySelector('#rate').addEventListener('change', (e) => { store.setSetting('rate', Number(e.target.value)); speak(SAMPLE); });
 dlg.querySelector('#theme').addEventListener('change', (e) => { store.setSetting('theme', e.target.value); applyTheme(); });
 dlg.querySelector('.exp').addEventListener('click', () => {
   const a = document.createElement('a');

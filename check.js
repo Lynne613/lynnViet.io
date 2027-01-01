@@ -1,6 +1,9 @@
 // 改完教材後執行 `node check.js`，檢查題目格式。
 import { LESSONS, ITEMS } from './js/content.js';
 import { clean, grade } from './js/grade.js';
+import { allTexts } from './js/texts.js';
+import * as SOUNDS from './content/sounds.js';
+import clips from './audio/index.js';
 const bad = [];
 const CJK = /[\u4e00-\u9fff]/;
 const VI = /^[^\u4e00-\u9fff]*$/;
@@ -32,5 +35,7 @@ for (const L of LESSONS) {
   console.log(`DAY ${L.n}: 單字 ${L.words.length}・文法 ${L.grammar.length}・題目 ${L.exercises.length}・聽力 ${L.listen.length}・閱讀 ${L.readQ.length}・口說 ${L.speak.length}`);
 }
 console.log(`共 ${ITEMS.size} 個複習項目`);
+const voiced = allTexts(LESSONS, SOUNDS);
+console.log(`HoaiMy 音檔 ${clips.filter((k) => voiced.has(k)).length}／${voiced.size} 句`);
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
 console.log('格式都正確');
